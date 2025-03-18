@@ -13,13 +13,13 @@ Cette route permet de récupérer tous les niveaux présents dans la base de don
   ```json
   [
     {
-      "couleur": "string",
+      "id_": int,
+      "nom": "string",
       "description": "string",
+      "duree": int,
       "difficulte": "string",
-      "duree": int
-      "id": int
+      "couleur": "string",
       "nbEvent": int
-      "nom": "string"
     },
     {
      ...
@@ -49,19 +49,48 @@ Cette route permet de récupérer tous les niveaux présents dans la base de don
 - **Succès (200 OK):**
   ```json
   {
-    "couleur": "string",
+    "id_": int,
+    "nom": "string",
     "description": "string",
+    "duree": int,
     "difficulte": "string",
-    "duree": int
-    "id": int
+    "couleur": "string",
     "nbEvent": int
-    "nom": "string"
   }
   ```
 - **Erreur (404 Not Found):**
   ```json
   {
     "error": "Niveau non trouvé"
+  }
+  ```
+
+---
+
+### Récupérer un événement spécifique
+
+**Route:** `/api/v1/events/<int:id_event>`  
+**Méthode:** `GET`
+
+#### Paramètres
+- `id_event` (int) : L'ID de l'événement à récupérer.
+
+#### Réponse
+- **Succès (200 OK):**
+  ```json
+  {
+    "id_": int,
+    "nom": "string",
+    "description": "string",
+    "duree": int,
+    "couleur": "string",
+    "typeModule": "string"
+  }
+  ```
+- **Erreur (404 Not Found):**
+  ```json
+  {
+    "error": "Évènement non trouvé"
   }
   ```
 
@@ -90,7 +119,7 @@ Cette route permet de vérifier si un matricule et module donnés sont liés. Si
     {
       "description": "string",
       "instructions1": [
-        {"carre": "valeur",
+        {"attribut": "valeur",
          "...": "..."
         }, 
         {
@@ -98,7 +127,7 @@ Cette route permet de vérifier si un matricule et module donnés sont liés. Si
         }
       ],
       "instructions2": [
-        {"id": "valeur",
+        {"attribut": "valeur",
          "...": "..."
         },
         {
