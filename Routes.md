@@ -1,97 +1,135 @@
-_`/api/v1/instructions/<matricule>`_ :  
-    Cette route récupère les instructions apartenant à un certain matricule choisie.
-<code><div class="no-copy">
-<p>
-   <Strong> Paramètres </Strong> </Strong>: 
-      matricule (str): Le matricule lui-même, qui est un string d'une longueur de 6 charactères
-    <Strong>Retour</Strong>:
-</p>
-<p>
-      Si le matricule existe: 
-        {"description": [...], "id": [...], "nom": [...]}
-        Réponse HTTP: 200 OK
-</p>
-<p>
-      Sinon:
-</p>
-<p>
-        {"error": "Aucun niveau trouvé"}
-        Réponse HTTP: 404 Not Found
-</p>
-</div></code>
+# Documentation des routes
 
-    /api/v1/instructions/<matricule>
+### Récupérer tous les niveaux
+
+**Route:** `/api/v1/niveaux`  
+**Méthode:** `GET`
+
+#### Description
+Cette route permet de récupérer tous les niveaux présents dans la base de données.
+
+#### Réponse
+- **Succès (200 OK):**
+  ```json
+  [
+    {
+      "couleur": "string",
+      "description": "string",
+      "difficulte": "string",
+      "duree": int
+      "id": int
+      "nbEvent": int
+      "nom": "string"
+    },
+    {
+     ...
+    }
+  ]
+  ```
+- **Erreur (404 Not Found):**
+  ```json
+  {
+    "error": "Aucun niveau trouvé"
+  }
+  ```
 
 
-_`/api/v1/<module>/<matricule>`_ :  
-    Cette route vérifie si le nom du module est présent, si le matricule existe et s'ils sont liés. 
-<code><div class="no-copy">
-<p>
-     <Strong> Paramètres </Strong>: 
-      module (str): Le nom du module
-      matricule (str): Le matricule lui-même, qui est un string d'une longueur de 6 charactères.
-</p>
-<p>
-    <Strong>Retour</Strong>:
-</p>
-<p>    
-      Si le module et matricule spécifiés existe existe dans la base de données, et s'ils sont liés:
-        {"result": true}  
-        Réponse HTTP: 200 OK
-</p>
-<p>
-      Sinon:
-        {"result": false}
-        Réponse HTTP: 404 Not Found
-</p>
-</div></code>
+---
 
-    /api/v1/<module>/<matricule>
 
-_`/api/v1/niveaux`_ :
-    Cette route récupère tous les niveaux présents dans la base de données.
-<code><div class="no-copy">
-<p>
-<Strong>Retour</Strong>:
-</p>
-<p>
-      S'il y a des niveaux:
-        Une liste de dictionnaires (hashmaps)  tel que:
-        [{"color" : (string), "description": (string), "difficulty": (string), "duration": (integer), "id": (integer), "nom": (string)}, ...]
-        Réponse HTTP: 200 OK
-</p>
-<p>
-      Sinon:
-</p>
-<p>
-        {"error": "Instruction non trouvée."}
-        Réponse HTTP: 404 Not Found
-</p>
-</div></code>
+### Récupérer un niveau spécifique
 
-    /api/v1/niveaux
+**Route:** `/api/v1/niveaux/<int:niveau>`  
+**Méthode:** `GET`
 
- _`/api/v1/modules/<module>`_ :
-    Cette route récupère un module par son nom.
-<code><div class="no-copy">
-<p>
- <Strong>Paramètre</Strong>: 
-      module (str): Le nom du module
-</p>
-<p>
-    Retour:
-</p>
-<p>
-      Si le module existe:
-        {"nom" : (string), "schema": (string)}
-        Réponse HTTP: 200 OK
-</p>
-<p>
-      Sinon:
-</p>
-<p>
-        {"error": "Module non trouvé"}
-        Réponse HTTP: 404 Not Found
-</p></code>
+#### Paramètres
+- `niveau` (int) : L'ID du niveau à récupérer.
 
-    /api/v1/modules/<module>
+#### Réponse
+- **Succès (200 OK):**
+  ```json
+  {
+    "couleur": "string",
+    "description": "string",
+    "difficulte": "string",
+    "duree": int
+    "id": int
+    "nbEvent": int
+    "nom": "string"
+  }
+  ```
+- **Erreur (404 Not Found):**
+  ```json
+  {
+    "error": "Niveau non trouvé"
+  }
+  ```
+
+---
+
+
+### Vérifier l'existence et l'association d'un module et d'un matricule
+
+**Route:** `/api/v1/verify?matricule=<matricule>&module=<module>`  
+**Méthode:** `GET`   
+*P.S:* Les paramètres matricule et module peuvent être interchangés d'ordre dans l'appel.
+
+#### Description
+Cette route permet de vérifier si un matricule et module donnés sont liés. Si c'est le cas, leurs description et instructions sont retournés.
+
+#### Paramètres
+- `matricule` (str, case-sensitive) : Le matricule à vérifier (ex: `ABC123`, `XYZ789`).
+- `module` (str, case-sensitive) : Le nom du module parmi `"Lights"`, `"Bipolarite"`, `"PatPlay"`, `"Fils"`.
+
+#### Réponse
+**Si le module et le matricule existent et sont liés :**
+
+- **Succès (200 OK)**
+  - **Si le module est `PatPlay` :**
+    ```json
+    {
+      "description": "string",
+      "instructions1": [
+        {"carre": "valeur",
+         "...": "..."
+        }, 
+        {
+         ...
+        }
+      ],
+      "instructions2": [
+        {"id": "valeur",
+         "...": "..."
+        },
+        {
+         ...
+        }
+      ]
+    }
+    ```
+  - **Si le module est autre que `PatPlay` :**
+    ```json
+    {
+      "description": "string",
+      "instructions": [
+        {
+          "attribut": "valeur",
+          "..." : "..."
+        },
+        {
+         ...
+        }
+      ]
+    }
+  
+    ```
+**Si le module ou le matricule n'existe pas ou ne sont pas liés :**
+  - **Erreur (404 Not Found)**
+  
+    ```json
+    {
+      "result": false
+    }
+    ```
+  
+
