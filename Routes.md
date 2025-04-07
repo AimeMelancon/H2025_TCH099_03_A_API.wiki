@@ -37,66 +37,6 @@ Cette route permet de récupérer tous les niveaux présents dans la base de don
 ---
 
 
-### Récupérer un niveau spécifique
-
-**Route:** `/api/v1/niveaux/<int:niveau>`  
-**Méthode:** `GET`
-
-#### Paramètres
-- `niveau` (int) : L'ID du niveau à récupérer.
-
-#### Réponse
-- **Succès (200 OK):**
-  ```json
-  {
-    "id_": int,
-    "nom": "string",
-    "description": "string",
-    "duree": int,
-    "difficulte": "string",
-    "couleur": "string",
-    "nbEvent": int
-  }
-  ```
-- **Erreur (404 Not Found):**
-  ```json
-  {
-    "error": "Niveau non trouvé"
-  }
-  ```
-
----
-
-### Récupérer un événement spécifique
-
-**Route:** `/api/v1/events/<int:id_event>`  
-**Méthode:** `GET`
-
-#### Paramètres
-- `id_event` (int) : L'ID de l'événement à récupérer.
-
-#### Réponse
-- **Succès (200 OK):**
-  ```json
-  {
-    "id_": int,
-    "nom": "string",
-    "description": "string",
-    "duree": int,
-    "couleur": "string",
-    "typeModule": "string"
-  }
-  ```
-- **Erreur (404 Not Found):**
-  ```json
-  {
-    "error": "Évènement non trouvé"
-  }
-  ```
-
----
-
-
 ### Vérifier l'existence et l'association d'un module et d'un matricule
 
 **Route:** `/api/v1/verify?matricule=<matricule>&module=<module>`  
@@ -161,4 +101,97 @@ Cette route permet de vérifier si un matricule et module donnés sont liés. Si
     }
     ```
   
+---
+
+### Créer un compte administrateur
+
+**Route:** `/api/v1/admin`  
+**Méthode:** `POST`  
+**Body requis**:  
+```json
+{
+  "pseudo": "pseudo",
+  "mdp": "mdp",
+  "token": "token"
+}
+```
+
+#### Description
+Cette route permet la création d'un nouvel administrateur. L'utilisation des tokens et le hashage de mot de passe sont utilisés lors de la création
+
+#### Réponse
+- **Succès (200 OK)**
+ ```json
+{
+    "message": "La création de l'administrateur a bien été effectuée."
+}
+```
+
+- Erreurs
+  - **Mauvaise requête (400 Bad request)**
+  ```json
+  {
+      "error": "Les informations sont incomplètes veuillez réessayer."
+  }
+  ```
+
+  - **Absence de token (403 Forbidden)**
+  ```json
+  {
+      "error":"La requête manque un token"
+  }
+  ```
+
+  - **Token invalide (403 Forbidden)**
+  ```json
+  {
+      "error": "Le token est expiré ou invalide"
+  }
+  ```
+
+  - **Autre erreur de serveur (500 Internal Server Error)**
+  ```json
+  {
+      "error": "Il y a un problème dans la création de l'administrateur."
+  }
+
+---
+
+### Créer un compte utilisateur
+
+**Route:** `/api/v1/utilisateur`  
+**Méthode:** `POST`  
+**Body requis**:  
+```json
+{
+  "pseudo": "pseudo",
+  "mdp": "mdp",
+}
+```
+
+#### Description
+Cette route permet la création d'un nouvel utilisateur. L'utilisation de hashage de mot de passe sont utilisés lors de la création..
+
+#### Réponse
+- **Succès (200 OK)**
+ ```json
+{
+    "message": "La création de l'utilisateur a bien été effectuée."
+}
+```
+
+- Erreurs
+  - **Mauvaise requête (400 Bad request)**
+  ```json
+  {
+      "error": "Les informations sont incomplètes veuillez réessayer."
+  }
+  ```
+
+
+  - **Autre erreur de serveur (500 Internal Server Error)**
+  ```json
+  {
+      "error": "Il y a un problème dans la création de l'utilisateur."
+  }
 
