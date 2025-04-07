@@ -170,7 +170,7 @@ Cette route permet la création d'un nouvel administrateur. L'utilisation des to
 ```
 
 #### Description
-Cette route permet la création d'un nouvel utilisateur. L'utilisation de hashage de mot de passe sont utilisés lors de la création..
+Cette route permet la création d'un nouvel utilisateur. L'utilisation de hashage de mot de passe sont utilisés lors de la création.
 
 #### Réponse
 - **Succès (200 OK)**
